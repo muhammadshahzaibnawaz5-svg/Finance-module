@@ -131,6 +131,79 @@
 .profile-menu button{display:block;width:100%;padding:10px;border:0;border-radius:7px;background:transparent;color:var(--ink);font-size:13px;text-align:left}
 .profile-menu button:hover,.profile-menu button.active{background:var(--warm);color:var(--orange-dark)}
 .profile-menu button.active{font-weight:600}
+.profile-menu button{min-height:44px}
 .invoice-actions{white-space:nowrap}
 .invoice-actions .row-action+.row-action,.invoice-actions .row-action+.inline-muted{margin-left:14px}
 @media(max-width:520px){.topbar .breadcrumb{display:none}.topbar-right{flex:1;justify-content:flex-end}}
+
+/* Responsive finance workspace */
+.sidebar-scrim[hidden]{display:none}
+.sidebar-scrim{display:none}
+.data-table td{overflow-wrap:anywhere}
+.metric-value,.age-detail strong{overflow-wrap:anywhere;white-space:normal}
+@media(max-width:1150px){
+  main{padding-inline:24px}
+  .age-detail{padding-inline:18px}
+}
+@media(max-width:1050px){.topbar-right #workspaceLabel,.topbar-right .top-dot{display:none}}
+@media(max-width:760px){
+  .sidebar{width:min(280px,calc(100vw - 48px));flex-basis:auto;height:100dvh;overflow-y:auto;padding:24px 20px;z-index:32}
+  .sidebar-scrim{display:block;position:fixed;inset:0;z-index:31;border:0;background:rgba(20,20,20,.48)}
+  .topbar{padding-inline:16px}
+  .menu-toggle{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:8px}
+  .menu-toggle:hover{background:var(--warm)}
+  main{padding:20px 16px 40px;max-width:100%}
+  .finance-tabs{margin-inline:-16px;padding-inline:16px;border-radius:0;border-left:0;border-right:0;scroll-snap-type:x proximity}
+  .finance-tab{min-height:44px;scroll-snap-align:start}
+  .page-header{align-items:stretch}
+  .header-actions .btn,.header-actions .filter-select{min-height:44px}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .metric{min-width:0;min-height:118px}
+  .section-row{align-items:flex-start;flex-wrap:wrap}
+  .section-row .text-link{min-height:40px;text-align:left}
+  .toolbar .filter-input,.toolbar .filter-select{min-height:44px}
+  .tabs{overflow-x:auto;white-space:nowrap}
+  .tab{min-height:44px;flex:none}
+  .modal-backdrop{padding:12px}
+  .modal{width:100%;max-height:calc(100dvh - 24px)}
+  .modal-head,.modal-content{padding:18px}
+  .modal-actions{padding:14px 18px 18px;flex-wrap:wrap}
+  .modal-actions .btn{min-height:44px}
+  .notification-button{width:44px;height:44px}
+  .notification-panel{top:64px;max-height:calc(100dvh - 80px)}
+}
+@media(max-width:960px){
+  .table-wrap{border:0;background:transparent;overflow:visible}
+  .data-table{display:block;min-width:0}
+  .data-table thead{display:none}
+  .data-table tbody{display:grid;gap:12px}
+  .data-table tbody tr{display:block;border:1px solid var(--border);border-radius:12px;background:#fff;overflow:hidden}
+  .data-table tbody tr:hover{background:#fff}
+  .data-table td{display:grid;grid-template-columns:minmax(96px,36%) minmax(0,1fr);align-items:start;gap:12px;padding:12px 15px;text-align:left!important;white-space:normal;border-bottom:1px solid #eee}
+  .data-table td:last-child{border-bottom:0}
+  .data-table td::before{content:attr(data-label);font-size:12px;font-weight:600;color:var(--muted)}
+  .data-table td.empty{display:block;text-align:center!important;padding:26px 16px}
+  .data-table td.empty::before{display:none}
+  .data-table .row-action{min-height:44px;text-align:left}
+  .invoice-actions{white-space:normal}
+  .invoice-actions .row-action+.row-action,.invoice-actions .row-action+.inline-muted{margin-left:10px}
+}
+@media(max-width:520px){
+  .metrics{grid-template-columns:1fr;gap:10px}
+  .metric{min-height:0;padding:15px 17px}
+  .metric-value{font-size:24px;margin:9px 0 5px}
+  .overview-grid,.stack{gap:12px}
+  .mini-row{align-items:flex-start}
+  .mini-row .right{white-space:normal}
+  .age-detail{padding:14px 12px}
+  .age-detail-head{flex-wrap:wrap;white-space:normal}
+  .age-detail strong{font-size:16px}
+  .cash-bars{overflow-x:auto;overscroll-behavior-inline:contain}
+  .cash-group{flex:0 0 75px}
+  .notification-head{flex-wrap:wrap;padding:15px}
+  .notification-head-actions{width:100%;justify-content:space-between}
+  .notification-item{flex-wrap:wrap;padding:14px}
+  .notification-item .badge{margin-left:19px}
+  .topbar .breadcrumb{display:none}
+}
+@media(max-width:360px){.age-breakdown{grid-template-columns:1fr}.age-detail+.age-detail{border-left:0;border-top:1px solid var(--border)}.data-table td{grid-template-columns:88px minmax(0,1fr);gap:8px;padding-inline:12px}}

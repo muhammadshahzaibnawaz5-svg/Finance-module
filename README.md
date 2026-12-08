@@ -13,3 +13,5 @@ The Expenses dashboard has a **Team Expenses** filter for project purchases a te
 Overview lists and section tables show primary names, amounts and statuses. Record IDs and secondary context are available in their detail dialogs.
 
 The UI follows the existing Leads Figma screen's charcoal navigation, light workspace, bordered white panels, orange selection treatment, and Delta Solar logo. It uses Inter throughout and the requested typography scale.
+
+The responsive layout keeps the same Finance sections on desktop, tablet, and phone. On narrow screens, the sidebar opens over a backdrop, section tabs scroll horizontally, and data-table rows become labeled cards. The role menu, notifications, forms, charts, and dialogs adapt to smaller viewports.

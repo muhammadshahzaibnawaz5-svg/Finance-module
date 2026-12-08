@@ -101,7 +101,10 @@ const header = (title,subtitle,actions='') => `<div class="page-header"><div><p 
 const cityFilter = () => `<select class="filter-select" id="cityFilter" aria-label="Filter city"><option>All cities</option>${['Lahore','Karachi','Islamabad'].map(c=>`<option ${state.city===c?'selected':''}>${c}</option>`).join('')}</select>`;
 const periodFilter = () => `<select class="filter-select" id="periodFilter" aria-label="Collection month">${Object.entries(periodMonths).map(([value,label])=>`<option value="${value}" ${state.period===value?'selected':''}>${label}</option>`).join('')}</select>`;
 const search = placeholder => `<input class="filter-input" id="searchInput" type="search" placeholder="${placeholder}" value="${state.query}" aria-label="Search records">`;
-const table = (heads,rows) => `<div class="panel table-wrap"><table class="data-table"><thead><tr>${heads.map(h=>`<th class="${h[1]||''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${heads.length}" class="empty">No records match these filters.</td></tr>`}</tbody></table></div>`;
+const table = (heads,rows) => {
+ const labeled=rows.map(row=>{let column=0;return row.replace(/<td(\s|>)/g,(_,end)=>`<td data-label="${heads[column++]?.[0]||'Action'}"${end}`)});
+ return `<div class="panel table-wrap"><table class="data-table"><thead><tr>${heads.map(h=>`<th class="${h[1]||''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.length?labeled.join(''):`<tr><td colspan="${heads.length}" class="empty">No records match these filters.</td></tr>`}</tbody></table></div>`;
+};
 const metric = (label,value,note,page,warn=false) => `<button class="metric ${warn?'warn':''}" data-page="${page}"><span class="metric-label">${label}</span><strong class="metric-value">${value}</strong><span class="metric-note ${warn?'negative':''}">${note}</span></button>`;
 const cost = j => j.material+j.labor+j.travel+j.commission+j.warranty;
 const margin = j => Math.round((j.revenue-cost(j))/j.revenue*100);
@@ -209,10 +212,12 @@ function render(){
  document.querySelector('.notification-wrap').hidden=state.role==='other';
  document.getElementById('app').innerHTML=`<nav class="finance-tabs" aria-label="Finance sections">${items.map(([id,name])=>`<button class="finance-tab ${state.page===id?'active':''}" data-page="${id}" ${state.page===id?'aria-current="page"':''}>${name}</button>`).join('')}</nav>${views[state.page]()}`;
  if(state.role!=='other')renderNotifications();
- document.getElementById('sidebar').classList.remove('open');
+ closeSidebar();
  const tabBar=document.querySelector('.finance-tabs'),activeTab=tabBar.querySelector('.active');
  tabBar.scrollLeft=activeTab.offsetLeft-tabBar.offsetLeft-12;
 }
+function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('sidebarScrim').hidden=false;document.getElementById('menuToggle').setAttribute('aria-expanded','true')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarScrim').hidden=true;document.getElementById('menuToggle').setAttribute('aria-expanded','false');closeRoleMenu()}
 function navigate(page){closeNotifications();state.page=page;state.query='';state.tab='All';render();window.scrollTo({top:0,behavior:'smooth'})}
 function closeRoleMenu(){document.getElementById('profileMenu').hidden=true;document.getElementById('profileTrigger').setAttribute('aria-expanded','false')}
 function switchRole(role){if(!roleNames[role])return;state.role=role;state.page=role==='other'?'my-deals':'overview';state.city='All cities';state.query='';state.tab='All';closeRoleMenu();closeNotifications();closeModal();render()}
@@ -311,7 +316,7 @@ document.addEventListener('click',e=>{
  if(el.dataset.snapshot){snapshotDetail(el.dataset.snapshot);return}
  if(el.dataset.form){form(el.dataset.form,el.dataset.invoice);return}
  if(el.dataset.close!==undefined||el.id==='modalClose'){closeModal();return}
- if(el.id==='menuToggle'){document.getElementById('sidebar').classList.toggle('open');return}
+ if(el.id==='menuToggle'){document.getElementById('sidebar').classList.contains('open')?closeSidebar():openSidebar();return}
  if(el.id==='newMilestone'){receiveDemoInvoice();return}
  if(el.dataset.teamRecord){recordTeamExpense(el.dataset.teamRecord);return}
  if(el.dataset.teamPay){repaymentForm(el.dataset.teamPay);return}
@@ -344,5 +349,6 @@ document.addEventListener('submit',e=>{
  }
  savePrototype();closeModal();render();showToast(type==='bill'?'Supplier bill recorded for review.':'Expense claim recorded for manager review.');
 });
-document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const wasOpen=!document.getElementById('profileMenu').hidden;closeRoleMenu();closeNotifications();closeModal();if(wasOpen)document.getElementById('profileTrigger').focus()}});
+document.getElementById('sidebarScrim').addEventListener('click',closeSidebar);
+document.getElementById('modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){const wasOpen=!document.getElementById('profileMenu').hidden;closeRoleMenu();closeNotifications();closeModal();closeSidebar();if(wasOpen)document.getElementById('profileTrigger').focus()}});
 render();
