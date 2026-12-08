@@ -64,6 +64,7 @@ const budgets = [
   {name:'Installation',city:'Islamabad',budget:700000,actual:488000}
 ];
 const prototypeDataKey='delta-finance-workflow-v1';
+const teamExpenseSample=expenses[0];
 try {
  const saved=JSON.parse(localStorage.getItem(prototypeDataKey)||'null');
  if(saved){
@@ -73,6 +74,8 @@ try {
  }
 } catch(error){ console.warn('Prototype data could not be restored.',error); }
 function savePrototype(){localStorage.setItem(prototypeDataKey,JSON.stringify({invoices,payments,bills,expenses,approvalRequests}))}
+// Existing browser saves predate the Team Expenses sample; add it once without resetting their records.
+if(!expenses.some(x=>x.id===teamExpenseSample.id)){expenses.unshift(teamExpenseSample);savePrototype()}
 const invoiceStatus=invoice=>invoice.balance<=0?'Paid':invoice.days>0?'Overdue':invoice.days>=-14?'Due soon':'Open';
 const openInvoices=()=>invoices.filter(x=>x.balance>0);
 const officer=()=>state.role==='officer';
@@ -237,7 +240,7 @@ function detail(id){
  }
  const team=expenses.find(x=>x.id===id&&x.teamExpense);
  if(team){
-  const fields=[['Claimant',team.name],['Project',team.project],['Purchase request',team.purchaseRequest],['Purchase evidence',team.purchaseSource],['Amount paid personally',money(team.amount)],['Receipt photo',team.receipt?'Attached in source claim':'Missing'],['Manager decision',team.approval],['Manager approval',team.manager],['Finance record',team.financeRecorded?'Recorded':'Not recorded'],['Payout approval',team.payoutApproval],['Repayment',team.payout]];
+  const fields=[['Claimant',team.name],['Expense type',team.type],['Project',team.project],['Purchase request',team.purchaseRequest],['Purchase evidence',team.purchaseSource],['Amount paid personally',money(team.amount)],['Receipt photo',team.receipt?'Attached in source claim':'Missing'],['Manager decision',team.approval],['Manager approval',team.manager],['Finance record',team.financeRecorded?'Recorded':'Not recorded'],['Payout approval',team.payoutApproval],['Repayment',team.payout]];
   modal('Team Expense · '+team.name,`${team.id} · ${team.project}`,`<div class="modal-content"><div class="detail-grid">${fields.map(([label,value])=>`<div class="detail-item"><small>${label}</small><strong>${value}</strong></div>`).join('')}</div><div class="callout">Project cost source: ${team.costSource}. Repaying the team member settles the claim; it does not add this purchase to project cost again.</div>${team.payout==='Paid'?`<div class="divider"></div><div class="detail-item"><small>Repayment record</small><strong>${team.paidDate} · ${team.paidMethod} · ${team.paidReference}</strong></div>`:''}</div><div class="modal-actions"><button class="btn" data-close>Close</button>${officer()&&team.approval==='Approved'&&!team.financeRecorded?`<button class="btn primary" data-team-record="${team.id}">Record in Finance</button>`:''}${officer()&&team.financeRecorded&&team.payoutApproval==='Approved'&&team.payout!=='Paid'?`<button class="btn primary" data-team-pay="${team.id}">Record repayment</button>`:''}</div>`);return;
  }
  let x=bills.find(r=>r.id===id);if(x){modal(x.name,`${x.id} · Due ${x.due}`,`<div class="modal-content"><div class="detail-grid">${[['Bill amount',money(x.amount)],['City',x.city],['Purchase order',x.po],['Goods receipt',x.grn],['Three-way match',x.match],['Approval',x.approval],['Payout',x.payout]].map(a=>`<div class="detail-item"><small>${a[0]}</small><strong>${a[1]}</strong></div>`).join('')}</div></div><div class="modal-actions"><button class="btn" data-close>Close</button></div>`);return}
