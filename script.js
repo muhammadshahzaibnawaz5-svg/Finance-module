@@ -216,8 +216,8 @@ function render(){
  const tabBar=document.querySelector('.finance-tabs'),activeTab=tabBar.querySelector('.active');
  tabBar.scrollLeft=activeTab.offsetLeft-tabBar.offsetLeft-12;
 }
-function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('sidebarScrim').hidden=false;document.getElementById('menuToggle').setAttribute('aria-expanded','true')}
-function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarScrim').hidden=true;document.getElementById('menuToggle').setAttribute('aria-expanded','false');closeRoleMenu()}
+function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('sidebarScrim').hidden=false;document.getElementById('menuToggle').setAttribute('aria-expanded','true');document.body.classList.add('nav-open')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebarScrim').hidden=true;document.getElementById('menuToggle').setAttribute('aria-expanded','false');document.body.classList.remove('nav-open');closeRoleMenu()}
 function navigate(page){closeNotifications();state.page=page;state.query='';state.tab='All';render();window.scrollTo({top:0,behavior:'smooth'})}
 function closeRoleMenu(){document.getElementById('profileMenu').hidden=true;document.getElementById('profileTrigger').setAttribute('aria-expanded','false')}
 function switchRole(role){if(!roleNames[role])return;state.role=role;state.page=role==='other'?'my-deals':'overview';state.city='All cities';state.query='';state.tab='All';closeRoleMenu();closeNotifications();closeModal();render()}
